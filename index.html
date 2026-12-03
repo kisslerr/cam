@@ -112,27 +112,23 @@
   .flying-chip { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #b8860b); border: 2px dashed #b8860b; box-shadow: 0 4px 10px rgba(0,0,0,0.6); z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .flying-chip::after { content: '$'; color: #5c4003; font-weight: bold; font-size: 12px; }
 
-  /* AMBIENT КНОПКИ */
+  /* ===== AMBIENT КНОПКИ (скрыты по умолчанию) ===== */
   #ambDealerBtn { position: fixed; bottom: 30px; right: 30px; z-index: 101; width: 50px; height: 50px; border-radius: 50%; background: rgba(33,150,243,0.9); border: none; color: #fff; cursor: pointer; font-size: 1.4rem; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: 0.2s; backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; }
-  #ambDealerBtn:hover { transform: scale(1.1); background: #1976d2; }
-  #ambDealerBtn:active { transform: scale(0.9); }
-
   #ambCamBtn { position: fixed; bottom: 30px; left: 30px; z-index: 101; width: 50px; height: 50px; border-radius: 50%; background: rgba(46, 125, 50, 0.9); border: none; color: #fff; cursor: pointer; font-size: 1.4rem; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: 0.2s; backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; }
-  #ambCamBtn:hover { transform: scale(1.1); background: #1b5e20; }
-  #ambCamBtn:active { transform: scale(0.9); }
   #ambCamBtn.active { background: #c62828; }
-
   #ambCheatBtn { position: fixed; bottom: 90px; right: 30px; z-index: 101; padding: 8px 12px; background: rgba(93, 64, 55, 0.9); border: none; color: #fff; border-radius: 16px; cursor: pointer; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: 0.2s; backdrop-filter: blur(4px); font-weight: bold; display: none; }
-  #ambCheatBtn:hover { transform: scale(1.05); background: #4e342e; }
+  #ambResetBtn { position: fixed; top: 15px; right: 15px; z-index: 101; padding: 8px 15px; background: rgba(244, 67, 54, 0.85); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.9rem; backdrop-filter: blur(4px); transition: 0.2s; display: none; font-weight: bold; }
+  #ambStartBtn { position: fixed; top: 15px; right: 115px; z-index: 101; padding: 8px 15px; background: rgba(76, 175, 80, 0.85); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.9rem; backdrop-filter: blur(4px); transition: 0.2s; display: none; font-weight: bold; }
+  #ambStartBtn.paused { background: rgba(255, 152, 0, 0.85); color: #111; }
 
-  /* КНОПКИ УПРАВЛЕНИЯ В ПРАВОМ ВЕРХНЕМ УГЛУ */
-  #ambResetBtn { position: fixed; top: 15px; right: 15px; z-index: 101; padding: 8px 15px; background: rgba(244, 67, 54, 0.8); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.9rem; backdrop-filter: blur(4px); transition: 0.2s; display: none; font-weight: bold; }
-  #ambResetBtn:hover { background: #d32f2f; transform: scale(1.05); }
+  /* ===== ГЛАВНОЕ ИСПРАВЛЕНИЕ: показ кнопок через CSS ===== */
+  body.ambient #ambDealerBtn,
+  body.ambient #ambCamBtn { display: flex !important; }
+  body.ambient #ambCheatBtn,
+  body.ambient #ambResetBtn,
+  body.ambient #ambStartBtn { display: block !important; }
 
-  #ambStartBtn { position: fixed; top: 15px; right: 110px; z-index: 101; padding: 8px 15px; background: rgba(76, 175, 80, 0.8); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.9rem; backdrop-filter: blur(4px); transition: 0.2s; display: none; font-weight: bold; }
-  #ambStartBtn:hover { background: #388e3c; transform: scale(1.05); }
-  #ambStartBtn.paused { background: rgba(255, 152, 0, 0.8); }
-  #ambStartBtn.paused:hover { background: #f57c00; }
+  #ambDealerBtn:active, #ambCamBtn:active, #ambCheatBtn:active, #ambResetBtn:active, #ambStartBtn:active { transform: scale(0.92); }
 
   .ambient-hint { position: fixed; top: 15px; left: 15px; text-align: center; color: #fff; font-size: 0.8rem; z-index: 101; cursor: pointer; padding: 8px 12px; background: rgba(0,0,0,0.6); border-radius: 20px; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
   .ambient-hint:hover { background: rgba(0,0,0,0.8); }
@@ -172,7 +168,7 @@
     #ambCamBtn { width: 44px; height: 44px; bottom: 15px; left: 15px; font-size: 1.2rem; }
     #ambCheatBtn { bottom: 70px; right: 15px; padding: 6px 10px; font-size: 0.8rem; }
     #ambResetBtn { top: 10px; right: 10px; padding: 6px 12px; font-size: 0.8rem; }
-    #ambStartBtn { top: 10px; right: 95px; padding: 6px 12px; font-size: 0.8rem; }
+    #ambStartBtn { top: 10px; right: 100px; padding: 6px 12px; font-size: 0.8rem; }
     .ambient-hint { top: 10px; left: 10px; font-size: 0.75rem; padding: 6px 10px; }
   }
 </style>
@@ -182,8 +178,8 @@
 <div class="ambient-hint" id="ambientHint">✕ Выход</div>
 <button id="ambStartBtn" title="Старт/Пауза">▶ Старт</button>
 <button id="ambResetBtn" title="Сбросить таймер">↺ Сброс</button>
-<button id="ambDealerBtn" onclick="changeDealer(true)" title="Сменить дилера">🔄</button>
-<button id="ambCheatBtn" onclick="$('cheatOverlay').classList.add('active')">📋</button>
+<button id="ambDealerBtn" title="Сменить дилера">🔄</button>
+<button id="ambCheatBtn">📋</button>
 <button id="ambCamBtn" title="Включить жесты">📷</button>
 
 <h1>♠ Покерный таймер ♥</h1>
@@ -260,7 +256,7 @@
   </div>
 </div>
 
-<video id="camVideo" autoplay playsinline muted style="display:none; position:fixed; top:10px; right:10px; width:100px; border-radius:8px; opacity:0.6; z-index:99; border:2px solid #333;"></video>
+<video id="camVideo" autoplay playsinline muted style="display:none; position:fixed; top:60px; right:10px; width:100px; border-radius:8px; opacity:0.6; z-index:99; border:2px solid #333;"></video>
 
 <script>
 const firebaseConfig = {
@@ -290,7 +286,6 @@ let gestureState = { active: false, holding: 0, lastTrigger: 0, mpReady: false, 
 const $ = id => document.getElementById(id);
 
 function loadGestureSettings() { const s = localStorage.getItem('gestureSettings_v2'); if(s) Object.assign(gestureSettings, JSON.parse(s)); }
-function saveGestureSettings() { localStorage.setItem('gestureSettings_v2', JSON.stringify(gestureSettings)); }
 
 const fixedStructure = [
   { sb: 1, bb: 2 }, { sb: 2, bb: 4 }, { sb: 3, bb: 6 }, { sb: 4, bb: 8 }, { sb: 5, bb: 10 },
@@ -447,22 +442,20 @@ function togglePlayerStatus(index) {
   if (wasActive && !players[index].active && (index === posBefore.dealer || index === posBefore.sb || index === posBefore.bb)) changeDealer(true);
   renderPlayers(); renderAmbientTable(); saveSettings(); syncState();
 }
-function initiateDelete(index) { if (deleteConfirmId === index) { players.splice(index, 1); if (players.length === 0) dealerIndex = 0; else if (dealerIndex >= players.length) dealerIndex = 0; deleteConfirmId = null; renderPlayers(); saveSettings(); syncState(); } else { deleteConfirmId = index; renderPlayers(); } }
+function initiateDelete(index) { if (deleteConfirmId === index) { players.splice(index, 1); if (players.length === 0) dealerIndex = 0; else if (dealerIndex >= players.length) dealerIndex = 0; deleteConfirmId = null; renderPlayers(); renderAmbientTable(); saveSettings(); syncState(); } else { deleteConfirmId = index; renderPlayers(); } }
 function cancelDelete() { deleteConfirmId = null; renderPlayers(); }
-function reviveAll() { players.forEach(p => p.active = true); renderPlayers(); saveSettings(); syncState(); }
+function reviveAll() { players.forEach(p => p.active = true); renderPlayers(); renderAmbientTable(); saveSettings(); syncState(); }
 
 function renderPlayers() { const list = $('playersList'); const pos = getPositions(); const activeCount = getActiveIndices().length; $('playerCount').textContent = `${activeCount} / ${players.length}`; list.innerHTML = ''; if (players.length === 0) { list.innerHTML = '<div style="opacity:0.5; text-align:center; padding:15px; width:100%;">Нет игроков</div>'; return; } players.forEach((p, i) => { const item = document.createElement('div'); item.className = 'player-item'; if (!p.active) item.classList.add('out'); if (i === pos.dealer && p.active) item.classList.add('dealer'); if (i === pos.sb && p.active) item.classList.add('sb'); if (i === pos.bb && p.active) item.classList.add('bb'); let badges = ''; if (i === pos.dealer && p.active) badges += '<span class="player-badge badge-dealer">D</span>'; if (i === pos.sb && p.active) badges += '<span class="player-badge badge-sb">SB</span>'; if (i === pos.bb && p.active) badges += '<span class="player-badge badge-bb">BB</span>'; if (!p.active) badges += '<span class="player-badge" style="background:#555; color:#aaa;">OUT</span>'; const statusBtn = document.createElement('button'); statusBtn.className = `btn-status ${p.active ? 'active' : 'out'}`; statusBtn.textContent = p.active ? '😎' : '😴'; statusBtn.onclick = (e) => { e.stopPropagation(); togglePlayerStatus(i); }; item.innerHTML = `<div class="player-name">${p.name || `P${i+1}`}</div>${badges}`; item.prepend(statusBtn); if (players.length > 1) { const btn = document.createElement('button'); btn.className = 'btn-remove'; if (deleteConfirmId === i) { btn.classList.add('confirm-mode'); btn.textContent = '?'; } else { btn.textContent = '✕'; } btn.onclick = (e) => { e.stopPropagation(); initiateDelete(i); }; item.appendChild(btn); } item.onclick = () => { if(deleteConfirmId !== null) cancelDelete(); }; list.appendChild(item); }); }
 
-function addPlayer(name) { const trimmed = (name || '').trim(); if (!trimmed) return; players.push({ name: trimmed, id: Date.now(), active: true }); if (players.length === 1) dealerIndex = 0; deleteConfirmId = null; renderPlayers(); saveSettings(); syncState(); $('playerName').value = ''; $('playerName').focus(); }
-
-$('closeCheatBtn').onclick = () => $('cheatOverlay').classList.remove('active');
-$('nextDealerBtn').onclick = () => changeDealer(false);
+function addPlayer(name) { const trimmed = (name || '').trim(); if (!trimmed) return; players.push({ name: trimmed, id: Date.now(), active: true }); if (players.length === 1) dealerIndex = 0; deleteConfirmId = null; renderPlayers(); renderAmbientTable(); saveSettings(); syncState(); $('playerName').value = ''; $('playerName').focus(); }
 
 function dealChips(sbIdx, bbIdx) { if (!document.body.classList.contains('ambient')) return; const table = $('ambientTable'); const cx = window.innerWidth / 2; const cy = window.innerHeight / 2; [sbIdx, bbIdx].forEach(idx => { const node = table.querySelector(`.player-node[data-i="${idx}"]`); if (!node) return; const nodeRect = node.getBoundingClientRect(); const targetX = nodeRect.left + nodeRect.width/2; const targetY = nodeRect.top + nodeRect.height/2; const chip = document.createElement('div'); chip.className = 'flying-chip'; chip.style.left = `${cx}px`; chip.style.top = `${cy}px`; table.appendChild(chip); const anim = chip.animate([ { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.2 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(1)`, opacity: 1, offset: 0.7 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(0.5)`, opacity: 0 } ], { duration: 700, easing: 'ease-in-out' }); anim.onfinish = () => chip.remove(); }); }
 
 function renderAmbientTable() { 
-  const table = $('ambientTable'); Array.from(table.querySelectorAll('.player-node')).forEach(el => el.remove()); 
-  if (players.length < 1) return; 
+  const table = $('ambientTable'); 
+  Array.from(table.querySelectorAll('.player-node')).forEach(el => el.remove()); 
+  if (players.length < 1) return;  // Теперь это НЕ мешает кнопкам — они на CSS
   const pos = getPositions(); const count = players.length; 
   const isMobile = window.innerWidth <= 540;
   const radiusX = isMobile ? 46 : 48; 
@@ -486,24 +479,17 @@ function renderAmbientTable() {
     toggleBtn.innerHTML = !p.active ? '😴' : '😎';
     toggleBtn.onclick = (e) => { e.stopPropagation(); togglePlayerStatus(i); };
     node.innerHTML = `<div class="p-name">${name}</div>${badgeHtml}`; node.appendChild(toggleBtn); 
-    node.onclick = (e) => { if (e.target === toggleBtn || toggleBtn.contains(e.target)) return; if (p.active && dealerIndex !== i) { dealerIndex = i; renderPlayers(); renderAmbientTable(); playDealerSound(); requestAnimationFrame(() => dealChips(getPositions().sb, getPositions().bb)); } };
+    node.onclick = (e) => { if (e.target === toggleBtn || toggleBtn.contains(e.target)) return; if (p.active && dealerIndex !== i) { dealerIndex = i; renderPlayers(); renderAmbientTable(); playDealerSound(); requestAnimationFrame(() => dealChips(getPositions().sb, getPositions().bb)); syncState(); } };
     node.style.left = `${x}%`; node.style.top = `${y}%`; table.appendChild(node); 
   }); 
-  $('ambDealerBtn').style.display = 'flex'; $('ambCamBtn').style.display = 'flex'; $('ambCheatBtn').style.display = 'block'; $('ambResetBtn').style.display = 'block'; $('ambStartBtn').style.display = 'block';
-  updateAmbStartBtn();
 }
 
 function updateAmbStartBtn() {
-  if (isRunning) {
-    $('ambStartBtn').textContent = '⏸ Пауза';
-    $('ambStartBtn').classList.add('paused');
-  } else if (isPaused) {
-    $('ambStartBtn').textContent = '▶ Продолжить';
-    $('ambStartBtn').classList.remove('paused');
-  } else {
-    $('ambStartBtn').textContent = '▶ Старт';
-    $('ambStartBtn').classList.remove('paused');
-  }
+  const btn = $('ambStartBtn');
+  if (!btn) return;
+  if (isRunning) { btn.textContent = '⏸ Пауза'; btn.classList.add('paused'); }
+  else if (isPaused) { btn.textContent = '▶ Продолжить'; btn.classList.remove('paused'); }
+  else { btn.textContent = '▶ Старт'; btn.classList.remove('paused'); }
 }
 
 function updateUI() { 
@@ -548,7 +534,7 @@ function advanceLevel(isAuto = false) {
   levelIndex++; warn60 = false; warn30 = false; warn3 = false; 
   $('ambNextBlinds').classList.remove('urgent');
   if (levelIndex >= structure.length) { 
-    clearInterval(timerInterval); isRunning = false; syncIsCountingDown = false; releaseWakeLock(); 
+    clearInterval(timerInterval); timerInterval = null; isRunning = false; syncIsCountingDown = false; releaseWakeLock(); 
     $('status').textContent = '🏆 Турнир окончен!'; $('timer').classList.remove('warning','danger'); $('ambTimer').classList.remove('warning','danger'); 
     playLevelUpSound(); updateUI(); syncState(); return; 
   } 
@@ -571,12 +557,12 @@ function listenForUpdates() {
   db.ref('pokerGame').on('value', (snapshot) => {
     const data = snapshot.val();
     if (!data) return;
+    const prevLevel = levelIndex;
     levelIndex = data.levelIndex; dealerIndex = data.dealerIndex; players = data.players || []; isPaused = data.isPaused;
     if (data.syncTargetTime) {
       syncTargetTime = data.syncTargetTime; isRunning = data.isRunning; syncIsCountingDown = data.isRunning;
-      const now = Date.now(); 
-      timeLeft = Math.max(0, Math.floor((syncTargetTime - now) / 1000));
-      if (data.levelIndex !== levelIndex) { warn60 = false; warn30 = false; warn3 = false; }
+      timeLeft = Math.max(0, Math.floor((syncTargetTime - Date.now()) / 1000));
+      if (prevLevel !== levelIndex) { warn60 = false; warn30 = false; warn3 = false; }
     } else { timeLeft = data.timeLeft; isRunning = data.isRunning; syncIsCountingDown = false; }
     renderPlayers(); renderAmbientTable(); updateUI();
     if (syncIsCountingDown && !timerInterval) {
@@ -590,91 +576,87 @@ function listenForUpdates() {
   });
 }
 
+// === ЕДИНЫЕ ФУНКЦИИ УПРАВЛЕНИЯ ===
+function doStart() {
+  initAudio(); if(isRunning) return;
+  const durationSec = parseInt($('duration').value) * 60;
+  if(!isPaused) {
+    levelIndex = 0; warn60=false; warn30=false; warn3=false; generateStructure();
+    $('ambNextBlinds').classList.remove('urgent');
+    syncTargetTime = Date.now() + durationSec * 1000;
+    timeLeft = durationSec;
+  } else {
+    syncTargetTime = Date.now() + timeLeft * 1000;
+  }
+  isRunning = true; isPaused = false; syncIsCountingDown = true;
+  requestWakeLock();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(tick, 200);
+  $('startBtn').disabled = true; $('pauseBtn').disabled = false; $('startBtn').textContent = 'Идет...';
+  updateUI(); syncState();
+}
+
+function doPause() {
+  if(!isRunning) return;
+  clearInterval(timerInterval); timerInterval = null;
+  isRunning = false; isPaused = true; syncIsCountingDown = false; releaseWakeLock();
+  $('startBtn').disabled = false; $('pauseBtn').disabled = true; $('startBtn').textContent = 'Продолжить';
+  updateUI(); syncState();
+}
+
+function doReset() {
+  clearInterval(timerInterval); timerInterval = null;
+  isRunning = false; isPaused = false; syncIsCountingDown = false; releaseWakeLock();
+  levelIndex = 0; syncTargetTime = 0;
+  timeLeft = parseInt($('duration').value) * 60;
+  warn60 = false; warn30 = false; warn3 = false;
+  generateStructure();
+  $('ambNextBlinds').classList.remove('urgent');
+  $('timer').classList.remove('warning','danger'); $('ambTimer').classList.remove('warning','danger');
+  $('startBtn').disabled = false; $('pauseBtn').disabled = true; $('startBtn').textContent = 'Старт';
+  updateUI();
+  if (db) db.ref('pokerGame').set({ levelIndex, timeLeft, isRunning:false, isPaused:false, dealerIndex, players, syncTargetTime: 0, timestamp: Date.now() });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   $('addPlayerBtn').onclick = () => addPlayer($('playerName').value);
   $('playerName').onkeypress = (e) => { if(e.key==='Enter') addPlayer($('playerName').value); };
   $('reviveAllBtn').onclick = reviveAll;
   $('ambCamBtn').onclick = toggleCamera;
-  
-  $('startBtn').onclick = () => { 
-    initAudio(); if(isRunning) return; 
-    const durationSec = parseInt($('duration').value) * 60;
-    syncTargetTime = Date.now() + (durationSec * 1000);
-    timeLeft = durationSec;
-    if(!isPaused) { levelIndex=0; warn60=false; warn30=false; warn3=false; generateStructure(); $('ambNextBlinds').classList.remove('urgent'); } 
-    isRunning=true; isPaused=false; syncIsCountingDown = true;
-    updateUI(); requestWakeLock(); 
-    timerInterval=setInterval(tick, 200); 
-    $('startBtn').disabled=true; $('pauseBtn').disabled=false; $('startBtn').textContent='Идет...'; 
-    syncState();
-  };
+  $('ambDealerBtn').onclick = () => changeDealer(false);
+  $('nextDealerBtn').onclick = () => changeDealer(false);
+  $('ambCheatBtn').onclick = () => $('cheatOverlay').classList.add('active');
+  $('closeCheatBtn').onclick = () => $('cheatOverlay').classList.remove('active');
 
-  $('pauseBtn').onclick = () => { 
-    if(!isRunning) return; 
-    clearInterval(timerInterval); timerInterval = null;
-    isRunning=false; isPaused=true; syncIsCountingDown = false; releaseWakeLock(); 
-    $('startBtn').disabled=false; $('pauseBtn').disabled=true; $('startBtn').textContent='Продолжить'; 
-    updateUI(); syncState();
-  };
-
-  $('resetBtn').onclick = () => { 
-    clearInterval(timerInterval); timerInterval = null;
-    isRunning=false; isPaused=false; syncIsCountingDown = false; releaseWakeLock(); 
-    levelIndex=0; timeLeft=parseInt($('duration').value)*60; warn60=false; warn30=false; warn3=false; generateStructure(); 
-    $('ambNextBlinds').classList.remove('urgent'); 
-    $('startBtn').disabled=false; $('pauseBtn').disabled=true; $('startBtn').textContent='Старт'; 
-    updateUI(); syncState();
-  };
-
+  $('startBtn').onclick = doStart;
+  $('pauseBtn').onclick = doPause;
+  $('resetBtn').onclick = doReset;
   $('nextBtn').onclick = () => { initAudio(); advanceLevel(false); };
-  
-  // НОВАЯ КНОПКА СТАРТ/ПАУЗА В AMBIENT
-  $('ambStartBtn').onclick = () => {
-    initAudio();
-    if (isRunning) {
-      // Пауза
-      clearInterval(timerInterval); timerInterval = null;
-      isRunning=false; isPaused=true; syncIsCountingDown = false; releaseWakeLock(); 
-      updateUI(); syncState();
-    } else {
-      // Старт или Продолжить
-      if (!isPaused) {
-        const durationSec = parseInt($('duration').value) * 60;
-        syncTargetTime = Date.now() + (durationSec * 1000);
-        timeLeft = durationSec;
-        levelIndex=0; warn60=false; warn30=false; warn3=false; generateStructure(); $('ambNextBlinds').classList.remove('urgent');
-      }
-      isRunning=true; isPaused=false; syncIsCountingDown = true;
-      requestWakeLock(); 
-      timerInterval=setInterval(tick, 200); 
-      updateUI(); syncState();
-    }
+
+  $('ambStartBtn').onclick = () => { if (isRunning) doPause(); else doStart(); };
+  $('ambResetBtn').onclick = doReset;
+
+  $('ambientBtn').onclick = () => {
+    document.body.classList.toggle('ambient');
+    if (document.body.classList.contains('ambient')) { requestWakeLock(); renderAmbientTable(); updateAmbStartBtn(); }
+    else { $('cheatOverlay').classList.remove('active'); if(gestureState.running) stopCamera(); $('ambCamBtn').classList.remove('active'); $('gestureOverlay').classList.remove('active'); $('gestureStatus').classList.remove('active'); }
   };
-  
-  $('ambResetBtn').onclick = () => {
-    clearInterval(timerInterval); timerInterval = null;
-    isRunning=false; isPaused=false; syncIsCountingDown = false; releaseWakeLock();
-    levelIndex=0; 
-    timeLeft=parseInt($('duration').value)*60; 
-    warn60=false; warn30=false; warn3=false; 
-    generateStructure();
-    $('ambNextBlinds').classList.remove('urgent');
-    updateUI(); 
-    syncState();
+  $('ambientHint').onclick = () => {
+    document.body.classList.remove('ambient');
+    $('cheatOverlay').classList.remove('active');
+    if(gestureState.running) stopCamera();
+    $('ambCamBtn').classList.remove('active'); $('gestureOverlay').classList.remove('active'); $('gestureStatus').classList.remove('active');
   };
 
-  $('ambientBtn').onclick = () => { document.body.classList.toggle('ambient'); if(document.body.classList.contains('ambient')) { requestWakeLock(); renderAmbientTable(); } else { releaseWakeLock(); $('cheatOverlay').classList.remove('active'); if(gestureState.running) stopCamera(); $('ambCamBtn').classList.remove('active'); $('gestureOverlay').classList.remove('active'); $('gestureStatus').classList.remove('active'); $('ambDealerBtn').style.display = 'none'; $('ambCamBtn').style.display = 'none'; $('ambCheatBtn').style.display = 'none'; $('ambResetBtn').style.display = 'none'; $('ambStartBtn').style.display = 'none'; } };
-  $('ambientHint').onclick = () => { document.body.classList.remove('ambient'); releaseWakeLock(); $('cheatOverlay').classList.remove('active'); if(gestureState.running) stopCamera(); $('ambCamBtn').classList.remove('active'); $('gestureOverlay').classList.remove('active'); $('gestureStatus').classList.remove('active'); $('ambDealerBtn').style.display = 'none'; $('ambCamBtn').style.display = 'none'; $('ambCheatBtn').style.display = 'none'; $('ambResetBtn').style.display = 'none'; $('ambStartBtn').style.display = 'none'; };
-  
   window.addEventListener('resize', () => { if(document.body.classList.contains('ambient')) renderAmbientTable(); });
-  
+
   loadSettings(); loadGestureSettings(); generateStructure(); renderPlayers(); updateUI();
   if (db) listenForUpdates();
 });
 
-function saveSettings() { localStorage.setItem('pokerTimer_v17', JSON.stringify({ duration: $('duration').value, progression: $('progression').value, players: players, dealerIndex: dealerIndex })); }
-function loadSettings() { const s = localStorage.getItem('pokerTimer_v17'); if(s) { const d = JSON.parse(s); $('duration').value = d.duration || 10; $('progression').value = d.progression || 'custom'; if(d.players) { players = d.players; dealerIndex = d.dealerIndex || 0; } } }
-['duration','progression'].forEach(id => $(id).addEventListener('change', () => { saveSettings(); generateStructure(); updateUI(); syncState(); }));
+function saveSettings() { localStorage.setItem('pokerTimer_v18', JSON.stringify({ duration: $('duration').value, progression: $('progression').value, players: players, dealerIndex: dealerIndex })); }
+function loadSettings() { const s = localStorage.getItem('pokerTimer_v18') || localStorage.getItem('pokerTimer_v17'); if(s) { const d = JSON.parse(s); $('duration').value = d.duration || 10; $('progression').value = d.progression || 'custom'; if(d.players) { players = d.players; dealerIndex = d.dealerIndex || 0; } } }
+['duration','progression'].forEach(id => $(id).addEventListener('change', () => { saveSettings(); generateStructure(); if(!isRunning && !isPaused) { timeLeft = parseInt($('duration').value)*60; } updateUI(); syncState(); }));
 </script>
 </body>
 </html>
