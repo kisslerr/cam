@@ -13,7 +13,8 @@
   :root { --bg: #121c12; --panel: #1e331e; --accent: #4caf50; --text: #e8f5e9; --warn: #ff9800; --danger: #f44336; --dealer: #2196f3; --out: #555;
           --g1:#EAFFF0; --g2:#7CF29A; --g3:#34C765;
           --e1:#CFFFE0; --e2:#4CD97B; --e3:#128F45;
-          --wh:#ffffff; }
+          --wh:#ffffff;
+          --stroke: 0.011em; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; transition: 0.3s; overflow-x: hidden; }
   h1 { margin-bottom: 10px; font-size: 1.6rem; letter-spacing: 1px; text-align: center; }
@@ -48,17 +49,21 @@
   .display { background: var(--panel); padding: 25px; border-radius: 16px; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.5); margin-bottom: 20px; position: relative; overflow: hidden; }
   .level { font-size: 1.1rem; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
 
-  /* ══ ЗЕЛЁНЫЕ СТАВКИ С БЕЛОЙ ОБВОДКОЙ ══ */
+  /* ══ ЗЕЛЁНЫЕ СТАВКИ · ТОНКАЯ БЕЛАЯ ОБВОДКА ══ */
   .blinds { font-size: 7rem; font-weight: 800; margin: 10px 0; line-height: 1; white-space: nowrap; }
   .sb-num, .bb-num {
     -webkit-background-clip: text; background-clip: text; color: transparent;
     text-shadow:
-      -0.028em -0.028em 0 #fff, 0.028em -0.028em 0 #fff,
-      -0.028em  0.028em 0 #fff, 0.028em  0.028em 0 #fff,
-      -0.028em  0 0 #fff,       0.028em  0 0 #fff,
-       0 -0.028em 0 #fff,       0  0.028em 0 #fff,
-       0 0 0.1em rgba(255,255,255,.85),
-       0 0 0.22em rgba(76,217,123,.85);
+      calc(var(--stroke) * -1) calc(var(--stroke) * -1) 0 #fff,
+      var(--stroke) calc(var(--stroke) * -1) 0 #fff,
+      calc(var(--stroke) * -1) var(--stroke) 0 #fff,
+      var(--stroke) var(--stroke) 0 #fff,
+      calc(var(--stroke) * -1) 0 0 #fff,
+      var(--stroke) 0 0 #fff,
+      0 calc(var(--stroke) * -1) 0 #fff,
+      0 var(--stroke) 0 #fff,
+      0 0 0.05em rgba(255,255,255,.3),
+      0 0 0.2em rgba(76,217,123,.7);
   }
   .sb-num { background-image: linear-gradient(180deg,var(--g1) 4%,var(--g2) 46%,var(--g3) 100%); }
   .bb-num { background-image: linear-gradient(180deg,var(--e1) 4%,var(--e2) 46%,var(--e3) 100%); }
@@ -99,18 +104,16 @@
   .center-info .level { font-size: 1.2rem; opacity: 0.7; margin-bottom: 4px; color: #e8f5e9; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
   .center-info .blinds { font-size: clamp(8rem, 25vw, 16rem); font-weight: 800; margin: 5px 0; line-height: 1; white-space: nowrap; }
 
-  /* ══ AMBIENT: ЗЕЛЁНЫЕ ЦИФРЫ С ЖИРНОЙ БЕЛОЙ ОБВОДКОЙ ══ */
+  /* ══ AMBIENT: ТА ЖЕ ТОНКАЯ ОБВОДКА + МЯГКОЕ СВЕЧЕНИЕ ══ */
   .center-info .sb-num, .center-info .bb-num {
     text-shadow:
-      -0.032em -0.032em 0 #fff, 0.032em -0.032em 0 #fff,
-      -0.032em  0.032em 0 #fff, 0.032em  0.032em 0 #fff,
-      -0.032em  0 0 #fff,       0.032em  0 0 #fff,
-       0 -0.032em 0 #fff,       0  0.032em 0 #fff,
-      -0.018em -0.018em 0 #fff, 0.018em -0.018em 0 #fff,
-      -0.018em  0.018em 0 #fff, 0.018em  0.018em 0 #fff,
-       0 0 0.12em rgba(255,255,255,.9),
-       0 0 0.28em rgba(76,217,123,.9),
-       0 0.06em 0.12em rgba(0,0,0,.65);
+      -0.012em -0.012em 0 #fff, 0.012em -0.012em 0 #fff,
+      -0.012em  0.012em 0 #fff, 0.012em  0.012em 0 #fff,
+      -0.012em  0 0 #fff,       0.012em  0 0 #fff,
+       0 -0.012em 0 #fff,       0  0.012em 0 #fff,
+       0 0 0.05em rgba(255,255,255,.32),
+       0 0 0.22em rgba(76,217,123,.8),
+       0 0.05em 0.1em rgba(0,0,0,.55);
   }
   .center-info .sep { color: #cfe6d4; opacity: .85; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
   .center-info .timer { font-size: clamp(5rem, 15vw, 8rem); font-variant-numeric: tabular-nums; letter-spacing: 2px; font-weight: 700; margin: 4px 0; color: #e8f5e9; text-shadow: 0 4px 18px rgba(0,0,0,.85); }
