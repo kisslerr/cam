@@ -10,7 +10,12 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
 <style>
-  :root { --bg: #121c12; --panel: #1e331e; --accent: #4caf50; --text: #e8f5e9; --warn: #ff9800; --danger: #f44336; --dealer: #2196f3; --out: #555; }
+  :root { --bg: #121c12; --panel: #1e331e; --accent: #4caf50; --text: #e8f5e9; --warn: #ff9800; --danger: #f44336; --dealer: #2196f3; --out: #555;
+          /* СТАВКИ — ЗЕЛЁНЫЕ */
+          --g1:#EAFFF0; --g2:#7CF29A; --g3:#34C765;
+          --e1:#CFFFE0; --e2:#4CD97B; --e3:#128F45;
+          /* ДАЛЕЕ — БЕЛОЕ */
+          --wh:#ffffff; }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; transition: 0.3s; overflow-x: hidden; }
   h1 { margin-bottom: 10px; font-size: 1.6rem; letter-spacing: 1px; text-align: center; }
@@ -31,7 +36,7 @@
   .btn-next { background: #546e7a; color: white; }
   .btn-ambient { background: #7b1fa2; color: white; font-size: 1.2rem; padding: 6px 12px; }
   .btn-dealer { background: var(--dealer); color: white; }
-  .btn-reactive { background: #009688; color: white; } 
+  .btn-reactive { background: #009688; color: white; }
 
   .btn-remove { background: rgba(244, 67, 54, 0.2); color: var(--danger); padding: 4px 8px; font-size: 0.8rem; border-radius: 4px; border: 1px solid var(--danger); margin-left: 5px;}
   .btn-remove:hover { background: var(--danger); color: white; }
@@ -44,12 +49,20 @@
 
   .display { background: var(--panel); padding: 25px; border-radius: 16px; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.5); margin-bottom: 20px; position: relative; overflow: hidden; }
   .level { font-size: 1.1rem; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
-  .blinds { font-size: 7rem; font-weight: 800; margin: 10px 0; line-height: 1; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); white-space: nowrap; }
+
+  /* ══ СТАВКИ: ЗЕЛЁНЫЙ ШРИФТ ══ */
+  .blinds { font-size: 7rem; font-weight: 800; margin: 10px 0; line-height: 1; white-space: nowrap; }
+  .sb-num { background: linear-gradient(180deg,var(--g1) 4%,var(--g2) 46%,var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(76,217,123,.6)); }
+  .bb-num { background: linear-gradient(180deg,var(--e1) 4%,var(--e2) 46%,var(--e3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(30,180,90,.6)); }
+  .sep { color: #6f8478; font-weight: 300; opacity: .65; }
+
   .timer { font-size: 5rem; font-variant-numeric: tabular-nums; margin: 15px 0; letter-spacing: 2px; font-weight: 700; }
   .timer.warning { color: var(--warn); }
   .timer.danger { color: var(--danger); animation: pulse 1s infinite; }
-  .next-level { font-size: 0.9rem; opacity: 0.6; margin-top: 8px; min-height: 1.2em; }
-  .next-level span { color: var(--accent); font-weight: 600; }
+
+  /* ══ ДАЛЕЕ: БЕЛЫЙ ШРИФТ ══ */
+  .next-level { font-size: 1.1rem; margin-top: 8px; min-height: 1.2em; color: var(--wh); font-weight: 700; letter-spacing: .5px; }
+  .next-level span { color: var(--wh); font-weight: 800; text-shadow: 0 0 12px rgba(255,255,255,.45); }
   .status { margin-top: 15px; font-size: 0.9rem; opacity: 0.6; font-style: italic; }
   @keyframes pulse { 50% { opacity: 0.6; transform: scale(0.98); } }
 
@@ -65,8 +78,8 @@
   .player-name { margin-bottom: 4px; font-weight: 500; white-space: nowrap; max-width: 100px; overflow: hidden; text-overflow: ellipsis; }
   .player-badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; margin-top: 2px; font-weight: bold; transition: 0.3s; }
   .badge-dealer { background: var(--dealer); color: white; }
-  .badge-sb { background: var(--warn); color: black; }
-  .badge-bb { background: var(--danger); color: white; }
+  .badge-sb { background: var(--warn); color: #241300; }
+  .badge-bb { background: var(--danger); color: #fff; }
 
   #ambientTable { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at center, #0f1a0f 0%, #050805 100%); z-index: 100; align-items: center; justify-content: center; touch-action: none; }
   body.ambient #ambientTable { display: flex; }
@@ -74,41 +87,45 @@
 
   .table-surface { width: min(90vw, 80vh); height: min(60vw, 50vh); border-radius: 35% / 50%; background: #1e331e; border: 10px solid #2a4a2a; position: relative; box-shadow: 0 0 100px rgba(0,0,0,0.9), inset 0 0 60px rgba(0,0,0,0.8); }
   .felt-texture { position: absolute; top:0; left:0; width:100%; height:100%; border-radius: 35% / 50%; background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E"); opacity: 0.3; pointer-events: none; }
-  
+
   .center-info { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 5; pointer-events: none; text-shadow: 0 2px 8px rgba(0,0,0,0.8); width: 95%; max-width: 500px; }
   .center-info .level { font-size: 1.2rem; opacity: 0.7; margin-bottom: 4px; color: #e8f5e9; }
-  .center-info .blinds { font-size: clamp(8rem, 25vw, 16rem); font-weight: 800; margin: 5px 0; line-height: 1; white-space: nowrap; color: #ffffff; text-shadow: 0 4px 20px rgba(0,0,0,0.9); }
+  .center-info .blinds { font-size: clamp(8rem, 25vw, 16rem); font-weight: 800; margin: 5px 0; line-height: 1; white-space: nowrap; }
+  .center-info .sb-num { filter: drop-shadow(0 0 30px rgba(76,217,123,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.75)); }
+  .center-info .bb-num { filter: drop-shadow(0 0 30px rgba(30,180,90,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.75)); }
+  .center-info .sep { color: #7d9a86; opacity: .5; }
   .center-info .timer { font-size: clamp(5rem, 15vw, 8rem); font-variant-numeric: tabular-nums; letter-spacing: 2px; font-weight: 700; margin: 4px 0; color: #e8f5e9; }
   .center-info .timer.warning { color: var(--warn); }
   .center-info .timer.danger { color: var(--danger); animation: pulse 0.8s infinite; }
-  
-  .center-info .next-blinds { 
-    font-size: clamp(2rem, 6vw, 3.5rem); 
-    opacity: 0.9; margin-top: 10px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; 
-    color: #e8f5e9; transition: 0.2s; text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+
+  .center-info .next-blinds {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-top: 10px; font-weight: 700; letter-spacing: 1px; white-space: nowrap;
+    color: var(--wh); transition: 0.2s; text-shadow: 0 2px 8px rgba(0,0,0,0.7);
     overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: inline-block;
   }
-  .center-info .next-blinds span { color: var(--accent); font-weight: 800; font-size: 1.1em; }
-  .center-info .next-blinds.urgent { color: var(--danger); animation: pulse-urgent 0.4s infinite alternate; transform: scale(1.05); }
-  @keyframes pulse-urgent { from { opacity: 1; text-shadow: 0 0 10px rgba(244,67,54,0.4); } to { opacity: 0.4; text-shadow: 0 0 20px rgba(244,67,54,0.8); } }
+  .center-info .next-blinds span { color: var(--wh); font-weight: 800; font-size: 1.1em; text-shadow: 0 0 16px rgba(255,255,255,.5), 0 2px 8px rgba(0,0,0,.7); }
+  .center-info .next-blinds.urgent { color: #FF9ACD; animation: pulse-urgent 0.4s infinite alternate; transform: scale(1.05); }
+  .center-info .next-blinds.urgent span { color: #FF3DA6; text-shadow: 0 0 20px rgba(255,61,166,.95); }
+  @keyframes pulse-urgent { from { opacity: 1; text-shadow: 0 0 10px rgba(255,61,166,0.4); } to { opacity: 0.55; text-shadow: 0 0 22px rgba(255,61,166,0.9); } }
 
   .player-node { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: #2a3d2a; border: 2px solid #555; display: flex; flex-direction: column; justify-content: center; align-items: center; transform: translate(-50%, -50%); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.8); color: white; font-size: 0.8rem; text-align: center; cursor: pointer; z-index: 6; user-select: none; padding: 3px; }
   .player-node:active { transform: translate(-50%, -50%) scale(0.95); }
   .player-node.out { opacity: 0.3; filter: grayscale(1); border-color: #333; background: #1a1a1a; box-shadow: none; }
   .player-node.dealer { border-color: #2196f3; background: #1a2a3a; box-shadow: 0 0 20px rgba(33,150,243,0.5); transform: translate(-50%, -50%) scale(1.15); z-index: 7; }
-  .player-node.sb { border-color: #ff9800; background: #2a2515; }
-  .player-node.bb { border-color: #f44336; background: #2a1515; }
+  .player-node.sb { border-color: var(--warn); background: #2a2515; }
+  .player-node.bb { border-color: var(--danger); background: #2a1515; }
   .p-name { font-size: 0.75rem; width: 90%; max-height: 2.4em; overflow: hidden; text-overflow: ellipsis; white-space: normal; word-break: break-word; line-height: 1.1; font-weight: 700; pointer-events: none; margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
   .p-badge { font-size: 0.6rem; padding: 2px 5px; border-radius: 3px; margin-top: 2px; font-weight: bold; pointer-events: none; line-height: 1; transition: 0.3s; }
   .p-badge.d { background: #2196f3; color: white; }
-  .p-badge.s { background: #ff9800; color: #000; }
-  .p-badge.b { background: #f44336; color: white; }
+  .p-badge.s { background: var(--warn); color: #241300; }
+  .p-badge.b { background: var(--danger); color: #fff; }
   .p-badge.out { background: #555; color: #aaa; font-size: 0.55rem; }
 
   .amb-toggle-btn { position: absolute; top: -3px; right: -3px; width: 22px; height: 22px; border-radius: 50%; background: #333; color: white; font-size: 12px; line-height: 22px; text-align: center; opacity: 0.8; transition: 0.2s; cursor: pointer; z-index: 12; border: 2px solid #1e331e; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
   .player-node:hover .amb-toggle-btn, .player-node:active .amb-toggle-btn { opacity: 1; transform: scale(1.1); }
   .amb-toggle-btn.is-out { background: var(--danger); opacity: 1; border-color: #500; }
-  
+
   .flying-chip { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #b8860b); border: 2px dashed #b8860b; box-shadow: 0 4px 10px rgba(0,0,0,0.6); z-index: 20; pointer-events: none; display: flex; align-items: center; justify-content: center; }
   .flying-chip::after { content: '$'; color: #5c4003; font-weight: bold; font-size: 12px; }
 
@@ -121,7 +138,7 @@
   #ambStartBtn { position: fixed; top: 15px; right: 115px; z-index: 101; padding: 8px 15px; background: rgba(76, 175, 80, 0.85); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.9rem; backdrop-filter: blur(4px); transition: 0.2s; display: none; font-weight: bold; }
   #ambStartBtn.paused { background: rgba(255, 152, 0, 0.85); color: #111; }
 
-  /* ===== ГЛАВНОЕ ИСПРАВЛЕНИЕ: показ кнопок через CSS ===== */
+  /* ===== ПОКАЗ КНОПОК В AMBIENT ЧЕРЕЗ CSS ===== */
   body.ambient #ambDealerBtn,
   body.ambient #ambCamBtn { display: flex !important; }
   body.ambient #ambCheatBtn,
@@ -145,6 +162,10 @@
   .cheatsheet-overlay.active { display: flex; }
   .cheatsheet-content { background: #1e331e; border: 2px solid #4caf50; border-radius: 16px; padding: 20px; width: 90%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 0 30px rgba(76, 175, 80, 0.2); text-align: center; }
   .cheatsheet-content h2 { color: var(--accent); margin-bottom: 20px; font-size: 1.5rem; border-bottom: 1px solid #3a5a3a; padding-bottom: 10px; }
+  .cheatsheet-content::-webkit-scrollbar { width: 10px; }
+  .cheatsheet-content::-webkit-scrollbar-track { background: rgba(255,255,255,.05); border-radius: 8px; }
+  .cheatsheet-content::-webkit-scrollbar-thumb { background: linear-gradient(180deg,var(--g2),var(--g3)); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  .cheatsheet-content::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,var(--g1),var(--g2)); background-clip: padding-box; }
   .hand-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .hand-row:last-child { border-bottom: none; }
   .hand-rank { font-weight: 800; color: #fff; font-size: 1.1rem; width: 120px; text-align: left; }
@@ -158,6 +179,8 @@
     .center-info .blinds { font-size: clamp(5rem, 18vw, 9rem); }
     .center-info .timer { font-size: clamp(3rem, 10vw, 5rem); }
     .center-info .next-blinds { font-size: clamp(1.2rem, 4vw, 2rem); }
+    .blinds { font-size: 4.5rem; }
+    .timer { font-size: 3.6rem; }
     .player-node { width: 60px; height: 60px; }
     .p-name { font-size: 0.6rem; max-width: 45px; }
     .p-badge { font-size: 0.45rem; }
@@ -219,7 +242,7 @@
 
 <div class="display">
   <div class="level">Блайнд <span id="levelIndexDisplay">1</span></div>
-  <div class="blinds"><span id="sb">1</span> / <span id="bb">2</span></div>
+  <div class="blinds"><span class="sb-num" id="sb">1</span><span class="sep"> / </span><span class="bb-num" id="bb">2</span></div>
   <div class="timer" id="timer">10:00</div>
   <div class="next-level" id="nextLevel">Далее: <span>2 / 4</span></div>
   <div class="status" id="status">Готов к игре</div>
@@ -230,7 +253,7 @@
     <div class="felt-texture"></div>
     <div class="center-info">
       <div class="level">Блайнд <span id="ambLevel">1</span></div>
-      <div class="blinds"><span id="ambSb">1</span> / <span id="ambBb">2</span></div>
+      <div class="blinds"><span class="sb-num" id="ambSb">1</span><span class="sep"> / </span><span class="bb-num" id="ambBb">2</span></div>
       <div class="timer" id="ambTimer">10:00</div>
       <div class="next-blinds" id="ambNextBlinds">Далее: <span>2 / 4</span></div>
     </div>
@@ -276,7 +299,7 @@ let levelIndex = 0, timeLeft = 10 * 60, timerInterval = null;
 let isRunning = false, isPaused = false, audioCtx = null, wakeLock = null;
 let warn60 = false, warn30 = false, warn3 = false;
 let players = [], dealerIndex = 0;
-let deleteConfirmId = null; 
+let deleteConfirmId = null;
 let syncTargetTime = 0;
 let syncIsCountingDown = false;
 
@@ -326,7 +349,7 @@ function initMediaPipe() {
   $('gestureStatus').textContent = '⏳ Загрузка модели...';
   hands = new Hands({locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
   hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.6, minTrackingConfidence: 0.5 });
-  
+
   hands.onResults(results => {
     if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
       const lm = results.multiHandLandmarks[0];
@@ -336,7 +359,7 @@ function initMediaPipe() {
       const ringClosed = lm[16].y > lm[14].y;
       const pinkyClosed = lm[20].y > lm[18].y;
       const isThreeFingers = thumbOpen && indexOpen && middleOpen && ringClosed && pinkyClosed;
-      
+
       if (isThreeFingers) {
         gestureState.holding += 100;
         $('gestureOverlay').classList.add('detected');
@@ -450,18 +473,18 @@ function renderPlayers() { const list = $('playersList'); const pos = getPositio
 
 function addPlayer(name) { const trimmed = (name || '').trim(); if (!trimmed) return; players.push({ name: trimmed, id: Date.now(), active: true }); if (players.length === 1) dealerIndex = 0; deleteConfirmId = null; renderPlayers(); renderAmbientTable(); saveSettings(); syncState(); $('playerName').value = ''; $('playerName').focus(); }
 
-function dealChips(sbIdx, bbIdx) { if (!document.body.classList.contains('ambient')) return; const table = $('ambientTable'); const cx = window.innerWidth / 2; const cy = window.innerHeight / 2; [sbIdx, bbIdx].forEach(idx => { const node = table.querySelector(`.player-node[data-i="${idx}"]`); if (!node) return; const nodeRect = node.getBoundingClientRect(); const targetX = nodeRect.left + nodeRect.width/2; const targetY = nodeRect.top + nodeRect.height/2; const chip = document.createElement('div'); chip.className = 'flying-chip'; chip.style.left = `${cx}px`; chip.style.top = `${cy}px`; table.appendChild(chip); const anim = chip.animate([ { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.2 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(1)`, opacity: 1, offset: 0.7 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(0.5)`, opacity: 0 } ], { duration: 700, easing: 'ease-in-out' }); anim.onfinish = () => chip.remove(); }); }
+function dealChips(sbIdx, bbIdx) { if (!document.body.classList.contains('ambient')) return; const table = $('ambientTable'); const r = document.querySelector('.table-surface').getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/2; [sbIdx, bbIdx].forEach(idx => { const node = table.querySelector(`.player-node[data-i="${idx}"]`); if (!node) return; const nodeRect = node.getBoundingClientRect(); const targetX = nodeRect.left + nodeRect.width/2; const targetY = nodeRect.top + nodeRect.height/2; const chip = document.createElement('div'); chip.className = 'flying-chip'; chip.style.left = `${cx}px`; chip.style.top = `${cy}px`; table.appendChild(chip); const anim = chip.animate([ { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.2 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(1)`, opacity: 1, offset: 0.7 }, { transform: `translate(calc(-50% + ${targetX - cx}px), calc(-50% + ${targetY - cy}px)) scale(0.5)`, opacity: 0 } ], { duration: 700, easing: 'ease-in-out' }); anim.onfinish = () => chip.remove(); }); }
 
-function renderAmbientTable() { 
-  const table = $('ambientTable'); 
-  Array.from(table.querySelectorAll('.player-node')).forEach(el => el.remove()); 
-  if (players.length < 1) return;  // Теперь это НЕ мешает кнопкам — они на CSS
-  const pos = getPositions(); const count = players.length; 
+function renderAmbientTable() {
+  const table = $('ambientTable');
+  Array.from(table.querySelectorAll('.player-node')).forEach(el => el.remove());
+  if (players.length < 1) return;
+  const pos = getPositions(); const count = players.length;
   const isMobile = window.innerWidth <= 540;
-  const radiusX = isMobile ? 46 : 48; 
-  const radiusY = isMobile ? 38 : 42; 
-  
-  players.forEach((p, i) => { 
+  const radiusX = isMobile ? 46 : 48;
+  const radiusY = isMobile ? 38 : 42;
+
+  players.forEach((p, i) => {
     const angleDeg = (360 / count) * i - 90; const angleRad = angleDeg * Math.PI / 180;
     const x = 50 + radiusX * Math.cos(angleRad); const y = 50 + radiusY * Math.sin(angleRad);
     const node = document.createElement('div'); node.className = 'player-node'; node.dataset.i = i;
@@ -478,10 +501,10 @@ function renderAmbientTable() {
     const toggleBtn = document.createElement('div'); toggleBtn.className = `amb-toggle-btn ${!p.active ? 'is-out' : ''}`;
     toggleBtn.innerHTML = !p.active ? '😴' : '😎';
     toggleBtn.onclick = (e) => { e.stopPropagation(); togglePlayerStatus(i); };
-    node.innerHTML = `<div class="p-name">${name}</div>${badgeHtml}`; node.appendChild(toggleBtn); 
+    node.innerHTML = `<div class="p-name">${name}</div>${badgeHtml}`; node.appendChild(toggleBtn);
     node.onclick = (e) => { if (e.target === toggleBtn || toggleBtn.contains(e.target)) return; if (p.active && dealerIndex !== i) { dealerIndex = i; renderPlayers(); renderAmbientTable(); playDealerSound(); requestAnimationFrame(() => dealChips(getPositions().sb, getPositions().bb)); syncState(); } };
-    node.style.left = `${x}%`; node.style.top = `${y}%`; table.appendChild(node); 
-  }); 
+    node.style.left = `${x}%`; node.style.top = `${y}%`; table.appendChild(node);
+  });
 }
 
 function updateAmbStartBtn() {
@@ -492,26 +515,26 @@ function updateAmbStartBtn() {
   else { btn.textContent = '▶ Старт'; btn.classList.remove('paused'); }
 }
 
-function updateUI() { 
-  const lvl = structure[levelIndex] || structure[structure.length-1]; 
-  $('levelIndexDisplay').textContent = levelIndex + 1; 
-  $('sb').textContent = lvl.sb; $('bb').textContent = lvl.bb; 
-  $('timer').textContent = formatTime(timeLeft); 
-  $('ambLevel').textContent = levelIndex + 1; 
-  $('ambSb').textContent = lvl.sb; $('ambBb').textContent = lvl.bb; 
-  $('ambTimer').textContent = formatTime(timeLeft); 
-  const nextEl = $('nextLevel'); const ambNextEl = $('ambNextBlinds'); 
-  let nextHtml = ''; 
-  if (levelIndex + 1 < structure.length) { const next = structure[levelIndex+1]; nextHtml = `Далее: <span>${next.sb} / ${next.bb}</span>`; } 
-  else { nextHtml = '🏆 <span>Финал</span>'; } 
-  nextEl.innerHTML = nextHtml; ambNextEl.innerHTML = nextHtml; 
-  const timerEl = $('timer'), ambTimerEl = $('ambTimer'); 
-  const isWarn = timeLeft <= 60 && timeLeft > 10; const isDanger = timeLeft <= 10; 
-  timerEl.classList.toggle('warning', isWarn); timerEl.classList.toggle('danger', isDanger); 
-  ambTimerEl.classList.toggle('warning', isWarn); ambTimerEl.classList.toggle('danger', isDanger); 
-  if (isRunning) $('status').textContent = '⏱ Игра идет...'; 
-  else if (isPaused) $('status').textContent = '⏸ Пауза'; 
-  else $('status').textContent = players.length ? '🟢 Готов к старту' : '➕ Добавьте игроков'; 
+function updateUI() {
+  const lvl = structure[levelIndex] || structure[structure.length-1];
+  $('levelIndexDisplay').textContent = levelIndex + 1;
+  $('sb').textContent = lvl.sb; $('bb').textContent = lvl.bb;
+  $('timer').textContent = formatTime(timeLeft);
+  $('ambLevel').textContent = levelIndex + 1;
+  $('ambSb').textContent = lvl.sb; $('ambBb').textContent = lvl.bb;
+  $('ambTimer').textContent = formatTime(timeLeft);
+  const nextEl = $('nextLevel'); const ambNextEl = $('ambNextBlinds');
+  let nextHtml = '';
+  if (levelIndex + 1 < structure.length) { const next = structure[levelIndex+1]; nextHtml = `Далее: <span>${next.sb} / ${next.bb}</span>`; }
+  else { nextHtml = '🏆 <span>Финал</span>'; }
+  nextEl.innerHTML = nextHtml; ambNextEl.innerHTML = nextHtml;
+  const timerEl = $('timer'), ambTimerEl = $('ambTimer');
+  const isWarn = timeLeft <= 60 && timeLeft > 10; const isDanger = timeLeft <= 10;
+  timerEl.classList.toggle('warning', isWarn); timerEl.classList.toggle('danger', isDanger);
+  ambTimerEl.classList.toggle('warning', isWarn); ambTimerEl.classList.toggle('danger', isDanger);
+  if (isRunning) $('status').textContent = '⏱ Игра идет...';
+  else if (isPaused) $('status').textContent = '⏸ Пауза';
+  else $('status').textContent = players.length ? '🟢 Готов к старту' : '➕ Добавьте игроков';
   updateAmbStartBtn();
 }
 
@@ -530,19 +553,19 @@ function tick() {
   }
 }
 
-function advanceLevel(isAuto = false) { 
-  levelIndex++; warn60 = false; warn30 = false; warn3 = false; 
+function advanceLevel(isAuto = false) {
+  levelIndex++; warn60 = false; warn30 = false; warn3 = false;
   $('ambNextBlinds').classList.remove('urgent');
-  if (levelIndex >= structure.length) { 
-    clearInterval(timerInterval); timerInterval = null; isRunning = false; syncIsCountingDown = false; releaseWakeLock(); 
-    $('status').textContent = '🏆 Турнир окончен!'; $('timer').classList.remove('warning','danger'); $('ambTimer').classList.remove('warning','danger'); 
-    playLevelUpSound(); updateUI(); syncState(); return; 
-  } 
+  if (levelIndex >= structure.length) {
+    clearInterval(timerInterval); timerInterval = null; isRunning = false; syncIsCountingDown = false; releaseWakeLock();
+    $('status').textContent = '🏆 Турнир окончен!'; $('timer').classList.remove('warning','danger'); $('ambTimer').classList.remove('warning','danger');
+    playLevelUpSound(); updateUI(); syncState(); return;
+  }
   const durationSec = parseInt($('duration').value) * 60;
   syncTargetTime = Date.now() + (durationSec * 1000);
   timeLeft = durationSec;
-  playLevelUpSound(); updateUI(); const pos = getPositions(); dealChips(pos.sb, pos.bb); 
-  if (!isAuto) { syncIsCountingDown = false; isRunning = false; isPaused = true; releaseWakeLock(); $('startBtn').disabled = false; $('pauseBtn').disabled = true; $('startBtn').textContent = 'Продолжить'; } 
+  playLevelUpSound(); updateUI(); const pos = getPositions(); dealChips(pos.sb, pos.bb);
+  if (!isAuto) { syncIsCountingDown = false; isRunning = false; isPaused = true; releaseWakeLock(); $('startBtn').disabled = false; $('pauseBtn').disabled = true; $('startBtn').textContent = 'Продолжить'; }
   syncState();
 }
 
